@@ -1306,8 +1306,9 @@
                 </div>`;
             });
         }
-
         function showMultiModal(sub, items) {
+            items.forEach(x => inv.unshift(x));
+            save();
             document.getElementById('m-sub').innerText = sub;
             const box = document.getElementById('m-items-box');
             box.innerHTML = '';
@@ -1321,8 +1322,13 @@
             });
             totalSell = Math.round(totalSell * 100) / 100;
             document.getElementById('m-sell').innerText = `Продать (${totalSell} G)`;
-            document.getElementById('m-keep').onclick = () => { document.getElementById('modal').style.display = 'none'; items.forEach(x => inv.unshift(x)); save(); };
-            document.getElementById('m-sell').onclick = () => { document.getElementById('modal').style.display = 'none'; gold += totalSell; save(); };
+            document.getElementById('m-keep').onclick = () => { document.getElementById('modal').style.display = 'none'; };
+            document.getElementById('m-sell').onclick = () => {
+                document.getElementById('modal').style.display = 'none';
+                inv.splice(0, items.length);
+                gold += totalSell;
+                save();
+            };
             document.getElementById('modal').style.display = 'flex';
         }
 
