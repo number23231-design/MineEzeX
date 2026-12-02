@@ -11,6 +11,9 @@
         body { background: var(--bg); color: var(--txt); padding-bottom: 75px; min-height: 100vh; }
         .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--bdr); }
         .logo { font-weight: 900; font-size: 19px; background: linear-gradient(90deg, #3b82f6, #f39c12); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hdr-right { display: flex; align-items: center; gap: 8px; }
+        .bell-btn { position: relative; background: var(--card-l); border: 1px solid var(--bdr); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+        .bell-dot { display: none; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; background: var(--red); border-radius: 50%; }
         .bal-box { display: flex; align-items: center; gap: 8px; background: rgba(243,156,18,0.15); color: var(--acc); padding: 6px 12px; border-radius: 10px; font-weight: bold; }
         .add-btn { background: var(--acc); color: #000; border: none; width: 22px; height: 22px; border-radius: 6px; font-weight: bold; }
         .tab { display: none; padding: 14px; max-width: 480px; margin: 0 auto; }
@@ -47,6 +50,18 @@
         .ddl-plat { position: absolute; width: 58px; height: 10px; background: var(--grn); border-radius: 5px; box-shadow: 0 0 8px rgba(46,204,113,0.4); }
         .ddl-player { position: absolute; width: 28px; height: 28px; font-size: 24px; line-height: 28px; text-align: center; z-index: 5; }
         .ddl-hint { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 16px; font-size: 11px; color: rgba(255,255,255,0.4); pointer-events: none; }
+        .bp-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+        .bp-col { min-width: 108px; background: var(--card); border: 1px solid var(--bdr); border-radius: 12px; padding: 8px 6px; text-align: center; flex-shrink: 0; scroll-snap-align: start; }
+        .bp-col.done { border-color: var(--grn); }
+        .bp-lvl { font-size: 11px; font-weight: 900; color: var(--blu); margin-bottom: 6px; }
+        .bp-slot { background: var(--bg); border: 1px solid var(--bdr); border-radius: 8px; padding: 6px 4px; margin-bottom: 6px; position: relative; }
+        .bp-slot.prem { border-color: rgba(243,156,18,0.45); background: rgba(243,156,18,0.06); }
+        .bp-btn { width: 100%; padding: 4px 2px; border: none; border-radius: 5px; font-size: 10px; font-weight: bold; margin-top: 4px; background: var(--grn); color: #000; }
+        .bp-btn.off { background: var(--card-l); color: var(--mut); }
+        .mis-card { background: var(--card); border: 1px solid var(--bdr); border-radius: 12px; padding: 11px; margin-bottom: 8px; }
+        .mis-bar { height: 7px; background: var(--bg); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+        .mis-fill { height: 100%; background: linear-gradient(90deg, var(--blu), var(--grn)); transition: width 0.3s; }
+        .xp-toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 1px solid #60a5fa; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: bold; z-index: 300; box-shadow: 0 4px 18px rgba(37,99,235,0.5); display: none; white-space: nowrap; }
         .m-row { display: flex; gap: 5px; margin: 8px 0; flex-wrap: wrap; }
         .m-btn { flex: 1; min-width: 44px; padding: 8px 4px; background: var(--card-l); border: 1px solid var(--bdr); color: #fff; border-radius: 8px; font-weight: bold; font-size: 12px; }
         .m-btn.active { border-color: var(--acc); color: var(--acc); background: rgba(243,156,18,0.12); }
@@ -69,16 +84,21 @@
         .adm-acts { display: flex; gap: 4px; margin-top: 8px; }
         .adm-btn { flex: 1; padding: 6px 2px; border: none; border-radius: 6px; font-size: 10px; font-weight: bold; color: #fff; }
         .nav { position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: var(--card); display: flex; border-top: 1px solid var(--bdr); z-index: 100; }
-        .nav-i { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--mut); font-size: 11px; gap: 3px; }
+        .nav-i { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--mut); font-size: 10px; gap: 3px; }
         .nav-i.active { color: var(--blu); font-weight: bold; }
         .modal { display: none; position: fixed; inset: 0; background: rgba(4, 8, 18, 0.88); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
         .m-box { background: linear-gradient(160deg, #111d38, #0a1224); padding: 18px; border-radius: 18px; text-align: center; width: 100%; max-width: 340px; border: 2px solid #2b589c; box-shadow: 0 0 30px rgba(37, 99, 235, 0.35); }
     </style>
 </head>
 <body>
+    <div id="xp-toast" class="xp-toast">⚡ +0 XP</div>
+
     <div class="header">
         <div class="logo">MineEze</div>
-        <div class="bal-box"><span>💰 <span id="bal">5</span> G</span><button class="add-btn" onclick="openTopup()">+</button></div>
+        <div class="hdr-right">
+            <button class="bell-btn" onclick="openNotifs()">🔔<span class="bell-dot" id="bell-dot"></span></button>
+            <div class="bal-box"><span>💰 <span id="bal">5</span> G</span><button class="add-btn" onclick="openTopup()">+</button></div>
+        </div>
     </div>
 
     <div id="tab-cases" class="tab active">
@@ -180,6 +200,35 @@
             </div>
         </div>
     </div>
+    <div id="tab-pass" class="tab">
+        <div class="box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div><b style="font-size:16px;">🏆 MineEze Pass</b><div style="font-size:11px; color:var(--mut);">Уровень: <b style="color:#fff" id="bp-lvl-txt">0 / 30</b> • Опыт: <b style="color:var(--blu)" id="bp-xp-txt">0 XP</b></div></div>
+                <span id="bp-prem-badge" style="background:var(--card-l); padding:5px 9px; border-radius:8px; font-size:11px; font-weight:bold; color:var(--mut);">Обычный</span>
+            </div>
+            <div class="mis-bar" style="margin-top:8px;"><div class="mis-fill" id="bp-main-bar" style="width:0%"></div></div>
+            <button class="btn btn-gold" id="buy-prem-btn" onclick="buyPremiumPass()">👑 Купить Премиум Пасс (299 G)</button>
+        </div>
+
+        <div class="g-sw">
+            <button class="g-btn active" id="bp-tab-track" onclick="swBpSub('track')">🎁 Пасс</button>
+            <button class="g-btn" id="bp-tab-mis" onclick="swBpSub('mis')">📋 Миссии</button>
+        </div>
+
+        <div id="bp-view-track">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--mut); margin-bottom:6px; padding:0 4px;">
+                <span>Верх: Бесплатно</span>
+                <span style="color:var(--acc)">Низ: Премиум 👑</span>
+            </div>
+            <div class="bp-scroll" id="bp-track-list"></div>
+        </div>
+
+        <div id="bp-view-mis" style="display:none;">
+            <div style="font-size:11px; color:var(--mut); margin-bottom:8px;">Ежедневные миссии выполняются автоматически и обновляются каждые 24 часа (+25 XP за каждую):</div>
+            <div id="bp-mis-list"></div>
+        </div>
+    </div>
+
     <div id="tab-bonus" class="tab">
         <div class="box" style="text-align:center;">
             <div style="font-size:40px; margin-bottom:6px;">🎁</div>
@@ -193,7 +242,6 @@
             <button class="btn" onclick="usePromo()">Активировать</button>
         </div>
     </div>
-
     <div id="tab-prof" class="tab">
         <div class="box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -223,6 +271,12 @@
             <button class="btn btn-gold" onclick="admAddGold()">Изменить баланс</button>
         </div>
         <div class="box">
+            <h3 style="color:#a855f7; margin-bottom:6px;">🔔 Отправить уведомление игроку</h3>
+            <input type="text" id="adm-nuid" class="inp" placeholder="Telegram ID игрока">
+            <input type="text" id="adm-ntxt" class="inp" placeholder="Текст уведомления...">
+            <button class="btn" onclick="admSendNotif()">Отправить в колокольчик</button>
+        </div>
+        <div class="box">
             <h3 style="color:var(--blu); margin-bottom:6px;">🎟️ Создать промокод</h3>
             <input type="text" id="adm-pcode" class="inp" placeholder="Название кода (напр. STREAM50)">
             <div style="display:flex; gap:8px;">
@@ -238,6 +292,14 @@
                 <button onclick="loadAdminData()" style="background:var(--card-l); border:1px solid var(--bdr); color:#fff; padding:4px 8px; border-radius:6px; font-size:11px;">Обновить</button>
             </div>
             <div id="adm-wd-list"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="notif-modal">
+        <div class="m-box" style="max-width:340px;">
+            <b style="font-size:16px;">🔔 Уведомления</b>
+            <div id="notif-list" style="max-height:280px; overflow-y:auto; margin:12px 0; text-align:left;"></div>
+            <button class="btn" style="margin:0;" onclick="document.getElementById('notif-modal').style.display='none'">Закрыть</button>
         </div>
     </div>
 
@@ -293,14 +355,15 @@
     </div>
 
     <div class="nav">
-        <div class="nav-i active" onclick="swTab('cases', this)"><span style="font-size:20px">📦</span>Кейсы</div>
-        <div class="nav-i" onclick="swTab('games', this)"><span style="font-size:20px">🎮</span>Игры</div>
-        <div class="nav-i" onclick="swTab('bonus', this)"><span style="font-size:20px">🎁</span>Бонусы</div>
-        <div class="nav-i" onclick="swTab('prof', this)"><span style="font-size:20px">👤</span>Профиль</div>
-        <div class="nav-i" id="nav-admin" style="display:none; color:var(--acc);" onclick="swTab('admin', this)"><span style="font-size:20px">👑</span>Админка</div>
+        <div class="nav-i active" onclick="swTab('cases', this)"><span style="font-size:18px">📦</span>Кейсы</div>
+        <div class="nav-i" onclick="swTab('games', this)"><span style="font-size:18px">🎮</span>Игры</div>
+        <div class="nav-i" onclick="swTab('pass', this)"><span style="font-size:18px">🏆</span>Пасс</div>
+        <div class="nav-i" onclick="swTab('bonus', this)"><span style="font-size:18px">🎁</span>Бонусы</div>
+        <div class="nav-i" onclick="swTab('prof', this)"><span style="font-size:18px">👤</span>Профиль</div>
+        <div class="nav-i" id="nav-admin" style="display:none; color:var(--acc);" onclick="swTab('admin', this)"><span style="font-size:18px">👑</span>Админка</div>
     </div>
     <script>
-                const DB_URL = "https://" + "mineeze-so2-default-rtdb" + ".firebaseio.com";
+        const DB_URL = "https://" + "mineeze-so2-default-rtdb" + ".firebaseio.com";
         const ADMIN_ID = "8491429813";
 
         let tgUserId = "";
@@ -333,9 +396,19 @@
         if (tgUserId === ADMIN_ID) document.getElementById('nav-admin').style.display = 'flex';
 
         let gold = 5, inv = [], stats = { opened: 0, best: 0 }, usedPromos = [], lastDaily = 0, busy = false;
+        let passData = { xp: 0, prem: false, claimedF: [], claimedP: [] };
+        let misData = { day: 0, spent: 0, drop35: false, promo30: false, upg40: false, done: [] };
+        let notifs = [];
 
         function customAlert(txt, ico = '💎') { document.getElementById('a-ico').innerText = ico; document.getElementById('a-msg').innerText = txt; document.getElementById('alert-modal').style.display = 'flex'; }
         function openTopup() { document.getElementById('topup-modal').style.display = 'flex'; }
+
+        function checkMisReset() {
+            const today = Math.floor(Date.now() / 86400000);
+            if (misData.day !== today) {
+                misData = { day: today, spent: 0, drop35: false, promo30: false, upg40: false, done: [] };
+            }
+        }
 
         async function initCloudUser() {
             try {
@@ -347,14 +420,26 @@
                     stats = data.stats || { opened: 0, best: 0 };
                     usedPromos = data.usedPromos || [];
                     lastDaily = data.lastDaily || 0;
+                    passData = data.passData || { xp: 0, prem: false, claimedF: [], claimedP: [] };
+                    if (!passData.claimedF) passData.claimedF = [];
+                    if (!passData.claimedP) passData.claimedP = [];
+                    misData = data.misData || { day: 0, spent: 0, drop35: false, promo30: false, upg40: false, done: [] };
+                    if (!misData.done) misData.done = [];
+                    notifs = data.notifs || [];
                 } else { await syncCloudUser(); }
             } catch (e) {}
+            checkMisReset();
             updateUI();
         }
 
         async function syncCloudUser() {
             gold = Math.round(gold * 100) / 100;
-            try { await fetch(`${DB_URL}/users/${tgUserId}.json`, { method: 'PUT', body: JSON.stringify({ username: tgUserName, gold, inv, stats, usedPromos, lastDaily }) }); } catch (e) {}
+            try {
+                await fetch(`${DB_URL}/users/${tgUserId}.json`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ username: tgUserName, gold, inv, stats, usedPromos, lastDaily, passData, misData, notifs })
+                });
+            } catch (e) {}
         }
 
         function save() { gold = Math.round(gold * 100) / 100; updateUI(); syncCloudUser(); }
@@ -362,9 +447,10 @@
             document.getElementById('bal').innerText = gold;
             document.getElementById('st-opened').innerText = stats.opened;
             document.getElementById('st-best').innerText = stats.best + ' G';
-            renderMainInv(); renderUpgList(); renderContractList(); updateDailyUI();
+            const hasUnread = notifs.some(n => !n.read);
+            document.getElementById('bell-dot').style.display = hasUnread ? 'block' : 'none';
+            renderMainInv(); renderUpgList(); renderContractList(); updateDailyUI(); renderPass();
         }
-
         const allSkins = [
             { name: 'Sticker "Dirt"', price: 0.3, icon: '🤢', color: '#8ba0c4' },       // 0
             { name: 'P350 "Rust"', price: 0.6, icon: '🔫', color: '#8ba0c4' },          // 1
@@ -428,6 +514,194 @@
                 { ...sAt(18), chance: 38 }, { ...sAt(20), chance: 37 }, { ...sAt(22), chance: 15 }, { ...sAt(23), chance: 7 }, { ...sAt(25), chance: 3 }
             ]}
         ];
+        /* БАТЛ ПАСС И МИССИИ */
+        let xpToastTimer = null;
+        function showXpToast(amount) {
+            const el = document.getElementById('xp-toast');
+            el.innerText = `⚡ +${amount} XP в MineEze Pass!`;
+            el.style.display = 'block';
+            if (xpToastTimer) clearTimeout(xpToastTimer);
+            xpToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+        }
+
+        function addPassXp(amount, withToast = false) {
+            passData.xp = (passData.xp || 0) + amount;
+            if (withToast) showXpToast(amount);
+        }
+
+        function reqXpForLvl(lvl) {
+            if (lvl <= 3) return 100;
+            if (lvl <= 9) return 350;
+            if (lvl <= 25) return 1500;
+            return 5000;
+        }
+
+        function getPassProgress() {
+            let rem = passData.xp || 0;
+            let lvl = 0;
+            for (let i = 1; i <= 30; i++) {
+                const need = reqXpForLvl(i);
+                if (rem >= need) { rem -= need; lvl = i; }
+                else return { lvl, cur: rem, need };
+            }
+            return { lvl: 30, cur: 5000, need: 5000 };
+        }
+
+        // Награды 1-30 ур. (Бесплатно 100+ G с 13 ур., Премиум 100+ G с 6 ур.)
+        const bpLevels = [
+            { f: { t: 'g', v: 3, n: '3 G', i: '💰' }, p: { t: 'g', v: 15, n: '15 G', i: '💰' } },
+            { f: { t: 's', idx: 3, n: 'P350 Savannah', i: '🔫' }, p: { t: 'g', v: 25, n: '25 G', i: '💰' } },
+            { f: { t: 'g', v: 8, n: '8 G', i: '💰' }, p: { t: 's', idx: 8, n: 'M4 Flock', i: '🎯' } },
+            { f: { t: 's', idx: 5, n: 'SM1014 Path.', i: '🔫' }, p: { t: 'g', v: 45, n: '45 G', i: '💰' } },
+            { f: { t: 'g', v: 15, n: '15 G', i: '💰' }, p: { t: 's', idx: 12, n: 'Deagle Dragon', i: '🔫' } },
+            { f: { t: 's', idx: 7, n: 'UMP45 Cyber', i: '🔫' }, p: { t: 'g', v: 100, n: '100 G', i: '💎' } }, // 6 ур: Прем 100 G
+            { f: { t: 'g', v: 22, n: '22 G', i: '💰' }, p: { t: 's', idx: 14, n: 'AKR12 Railgun', i: '⚡' } },
+            { f: { t: 's', idx: 9, n: 'FAMAS Fury', i: '🎯' }, p: { t: 'g', v: 120, n: '120 G', i: '💎' } },
+            { f: { t: 'g', v: 30, n: '30 G', i: '💰' }, p: { t: 's', idx: 15, n: 'M16 Winged', i: '⚡' } },
+            { f: { t: 's', idx: 11, n: 'AKR Carbon', i: '🎯' }, p: { t: 'g', v: 150, n: '150 G', i: '💎' } },
+            { f: { t: 'g', v: 45, n: '45 G', i: '💰' }, p: { t: 's', idx: 16, n: 'M4A1 Bubble', i: '🔥' } },
+            { f: { t: 's', idx: 13, n: 'M4 Tiger', i: '⚡' }, p: { t: 'g', v: 180, n: '180 G', i: '💎' } },
+            { f: { t: 'g', v: 100, n: '100 G', i: '💎' }, p: { t: 's', idx: 17, n: 'AWM Genesis', i: '🔥' } }, // 13 ур: Беспл 100 G
+            { f: { t: 'g', v: 110, n: '110 G', i: '💎' }, p: { t: 'g', v: 220, n: '220 G', i: '💎' } },
+            { f: { t: 's', idx: 15, n: 'M16 Winged', i: '⚡' }, p: { t: 's', idx: 18, n: 'AKR Treasure', i: '🔥' } },
+            { f: { t: 'g', v: 125, n: '125 G', i: '💎' }, p: { t: 'g', v: 260, n: '260 G', i: '💎' } },
+            { f: { t: 'g', v: 140, n: '140 G', i: '💎' }, p: { t: 's', idx: 19, n: 'AWM Sport V2', i: '🔥' } },
+            { f: { t: 's', idx: 16, n: 'M4A1 Bubble', i: '🔥' }, p: { t: 'g', v: 300, n: '300 G', i: '💎' } },
+            { f: { t: 'g', v: 155, n: '155 G', i: '💎' }, p: { t: 's', idx: 20, n: 'Scorpion Star', i: '🗡️' } },
+            { f: { t: 'g', v: 170, n: '170 G', i: '💎' }, p: { t: 'g', v: 360, n: '360 G', i: '💎' } },
+            { f: { t: 's', idx: 17, n: 'AWM Genesis', i: '🔥' }, p: { t: 's', idx: 21, n: 'Kunai Luxury', i: '🗡️' } },
+            { f: { t: 'g', v: 190, n: '190 G', i: '💎' }, p: { t: 'g', v: 420, n: '420 G', i: '💎' } },
+            { f: { t: 'g', v: 210, n: '210 G', i: '💎' }, p: { t: 's', idx: 22, n: 'Butterfly Leg.', i: '🗡️' } },
+            { f: { t: 's', idx: 18, n: 'AKR Treasure', i: '🔥' }, p: { t: 'g', v: 500, n: '500 G', i: '💎' } },
+            { f: { t: 'g', v: 240, n: '240 G', i: '💎' }, p: { t: 's', idx: 23, n: 'M9 Ancient', i: '🗡️' } },
+            { f: { t: 'g', v: 270, n: '270 G', i: '💎' }, p: { t: 'g', v: 650, n: '650 G', i: '💎' } },
+            { f: { t: 's', idx: 19, n: 'AWM Sport V2', i: '🔥' }, p: { t: 's', idx: 24, n: 'Karambit Gold', i: '🗡️' } },
+            { f: { t: 'g', v: 300, n: '300 G', i: '💎' }, p: { t: 'g', v: 850, n: '850 G', i: '💎' } },
+            { f: { t: 'g', v: 350, n: '350 G', i: '💎' }, p: { t: 's', idx: 25, n: 'Butterfly DG', i: '🗡️' } },
+            { f: { t: 's', idx: 20, n: 'Scorpion Star', i: '🗡️' }, p: { t: 's', idx: 26, n: 'M9 Dragon Gl.', i: '🗡️' } }
+        ];
+
+        function swBpSub(sub) {
+            document.getElementById('bp-tab-track').classList.toggle('active', sub === 'track');
+            document.getElementById('bp-tab-mis').classList.toggle('active', sub === 'mis');
+            document.getElementById('bp-view-track').style.display = sub === 'track' ? 'block' : 'none';
+            document.getElementById('bp-view-mis').style.display = sub === 'mis' ? 'block' : 'none';
+        }
+
+        function buyPremiumPass() {
+            if (passData.prem) return;
+            if (gold < 299) return customAlert('Для покупки Премиум Пасса нужно 299 G на балансе!', '👑');
+            gold -= 299;
+            passData.prem = true;
+            save();
+            customAlert('Премиум Пасс активирован! Теперь тебе доступна вся нижняя ветка наград.', '👑');
+        }
+
+        function claimBpReward(lvl, isPrem) {
+            const prog = getPassProgress();
+            if (prog.lvl < lvl) return;
+            if (isPrem && !passData.prem) return customAlert('Эта награда доступна только владельцам Премиум Пасса (299 G)!', '👑');
+
+            const arr = isPrem ? passData.claimedP : passData.claimedF;
+            if (arr.includes(lvl)) return;
+            arr.push(lvl);
+
+            const rew = isPrem ? bpLevels.at(lvl - 1).p : bpLevels.at(lvl - 1).f;
+            if (rew.t === 'g') {
+                gold += rew.v;
+                customAlert(`Награда за ${lvl} уровень получена: +${rew.v} G!`, '💰');
+            } else {
+                const sk = { ...sAt(rew.idx) };
+                inv.unshift(sk);
+                customAlert(`Награда за ${lvl} уровень получена: ${sk.name} (${sk.price} G)!`, sk.icon);
+            }
+            save();
+        }
+        function checkMissionsAuto() {
+            checkMisReset();
+            const list = [
+                { id: 'm1', ok: misData.spent >= 100 },
+                { id: 'm2', ok: misData.drop35 },
+                { id: 'm3', ok: misData.promo30 },
+                { id: 'm4', ok: misData.upg40 }
+            ];
+            let earned = 0;
+            list.forEach(m => {
+                if (m.ok && !misData.done.includes(m.id)) {
+                    misData.done.push(m.id);
+                    earned += 25;
+                }
+            });
+            if (earned > 0) addPassXp(earned, true);
+        }
+
+        function renderPass() {
+            const prog = getPassProgress();
+            document.getElementById('bp-lvl-txt').innerText = `${prog.lvl} / 30`;
+            document.getElementById('bp-xp-txt').innerText = `${prog.cur} / ${prog.need} XP`;
+            document.getElementById('bp-main-bar').style.width = `${Math.min(100, Math.round((prog.cur / prog.need) * 100))}%`;
+
+            const premBadge = document.getElementById('bp-prem-badge');
+            const buyBtn = document.getElementById('buy-prem-btn');
+            if (passData.prem) {
+                premBadge.innerText = '👑 Премиум';
+                premBadge.style.color = 'var(--acc)';
+                buyBtn.style.display = 'none';
+            } else {
+                premBadge.innerText = 'Обычный';
+                premBadge.style.color = 'var(--mut)';
+                buyBtn.style.display = 'block';
+            }
+
+            const track = document.getElementById('bp-track-list');
+            track.innerHTML = '';
+            bpLevels.forEach((item, idx) => {
+                const lvl = idx + 1;
+                const unlocked = prog.lvl >= lvl;
+                const fGot = passData.claimedF.includes(lvl);
+                const pGot = passData.claimedP.includes(lvl);
+
+                const fBtn = fGot ? `<button class="bp-btn off">Собрано</button>` : (unlocked ? `<button class="bp-btn" onclick="claimBpReward(${lvl}, false)">Забрать</button>` : `<button class="bp-btn off">${reqXpForLvl(lvl)} XP</button>`);
+                const pBtn = pGot ? `<button class="bp-btn off">Собрано</button>` : (unlocked && passData.prem ? `<button class="bp-btn" style="background:var(--acc)" onclick="claimBpReward(${lvl}, true)">Забрать</button>` : `<button class="bp-btn off">${passData.prem ? reqXpForLvl(lvl) + ' XP' : '👑 Прем'}</button>`);
+
+                track.innerHTML += `<div class="bp-col ${unlocked ? 'done' : ''}">
+                    <div class="bp-lvl">УР. ${lvl}</div>
+                    <div class="bp-slot">
+                        <div style="font-size:20px">${item.f.i}</div>
+                        <div style="font-size:9px;font-weight:bold;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.f.n}</div>
+                        ${fBtn}
+                    </div>
+                    <div class="bp-slot prem">
+                        <div style="font-size:20px">${item.p.i}</div>
+                        <div style="font-size:9px;font-weight:bold;color:var(--acc);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.p.n}</div>
+                        ${pBtn}
+                    </div>
+                </div>`;
+            });
+
+            checkMisReset();
+            const missions = [
+                { id: 'm1', title: 'Откройте кейсов на сумму 100 G', cur: Math.min(100, Math.round(misData.spent)), max: 100 },
+                { id: 'm2', title: 'Выбейте скин из кейса ценой от 35 G', cur: misData.drop35 ? 1 : 0, max: 1 },
+                { id: 'm3', title: 'Пополните баланс промокодом мин. на 30 G', cur: misData.promo30 ? 1 : 0, max: 1 },
+                { id: 'm4', title: 'Сделайте удачный апгрейд (шанс ≥ 40%)', cur: misData.upg40 ? 1 : 0, max: 1 }
+            ];
+            const mBox = document.getElementById('bp-mis-list');
+            mBox.innerHTML = '';
+            missions.forEach(m => {
+                const isDone = misData.done.includes(m.id);
+                const pct = Math.round((m.cur / m.max) * 100);
+                mBox.innerHTML += `<div class="mis-card" style="border-color:${isDone ? 'var(--grn)' : 'var(--bdr)'}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                        <b>${m.title}</b>
+                        <span style="color:${isDone ? 'var(--grn)' : 'var(--blu)'};font-weight:bold;white-space:nowrap;margin-left:6px;">${isDone ? '✅ +25 XP' : '+25 XP'}</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--mut);margin-top:4px;">Прогресс: ${m.cur} / ${m.max}</div>
+                    <div class="mis-bar"><div class="mis-fill" style="width:${pct}%"></div></div>
+                </div>`;
+            });
+        }
+
         function renderCatalog() {
             const catBox = document.getElementById('cases-catalog'); catBox.innerHTML = '';
             ['Бюджетные кейсы', 'Стандартные кейсы', 'Премиум кейсы'].forEach(cName => {
@@ -459,13 +733,14 @@
             });
             updateUI();
         }
-
         let curCase = 0, caseMult = 1;
 
         function setCaseMult(m) {
             if (busy) return;
             caseMult = m;
-           [1, 3, 5].forEach(x => document.getElementById('mult-' + x).classList.toggle('active', x === m));
+            document.querySelectorAll('#case-detail .m-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.id === 'mult-' + m);
+            });
             const c = casesData.at(curCase);
             document.getElementById('spin-btn').innerText = `Открыть x${m} за ${Math.round(c.price * m * 100) / 100} G`;
             buildRoulettes(c, []);
@@ -511,13 +786,23 @@
             if (gold < totalCost) return customAlert('Недостаточно голды! Нажми + вверху для пополнения.', '💰');
 
             busy = true; gold -= totalCost; stats.opened += caseMult;
+            checkMisReset();
+            misData.spent += totalCost;
+
+            let totalXp = 0;
             const wins = [];
             for (let i = 0; i < caseMult; i++) {
                 const w = rollFromCase(c);
                 if (w.price > stats.best) stats.best = w.price;
+                if (w.price >= 35) misData.drop35 = true;
                 wins.push(w);
+                totalXp += 1 + Math.floor(Math.random() * Math.max(1, Math.floor(c.price)));
             }
-            save(); document.getElementById('spin-btn').disabled = true;
+
+            addPassXp(totalXp, true);
+            checkMissionsAuto();
+            save();
+            document.getElementById('spin-btn').disabled = true;
             buildRoulettes(c, wins);
 
             setTimeout(() => {
@@ -573,7 +858,10 @@
 
             setTimeout(() => {
                 inv.splice(usedIdx, 1); myIdx = null; busy = false;
-                if (win && wonSkin.price > stats.best) stats.best = wonSkin.price;
+                if (win) {
+                    if (wonSkin.price > stats.best) stats.best = wonSkin.price;
+                    if (curCh >= 40) { checkMisReset(); misData.upg40 = true; checkMissionsAuto(); }
+                }
                 save();
                 if (win) showMultiModal('АПГРЕЙД УСПЕШЕН!', [wonSkin]);
                 else customAlert('Стрелка ушла в тёмную зону — скин сгорел!', '💥');
@@ -668,8 +956,7 @@
                 }
             }, 25);
         }
-
-        let ddlBet = 1, ddlRunning = false, ddlTimer = null, ddlDir = 0, ddlScore = 0, ddlMult = 1.0;
+        let ddlBet = 1, ddlRunning = false, ddlRaf = null, ddlLastTime = 0, ddlDir = 0, ddlScore = 0, ddlMult = 1.0;
 
         function setDdlBet(b, el) {
             if (ddlRunning || busy) return;
@@ -694,7 +981,7 @@
 
         function stopDoodle() {
             ddlRunning = false; busy = false; ddlDir = 0;
-            if (ddlTimer) clearInterval(ddlTimer);
+            if (ddlRaf) cancelAnimationFrame(ddlRaf);
             document.getElementById('ddl-start-btn').style.display = 'block';
             document.getElementById('ddl-cash-btn').style.display = 'none';
         }
@@ -718,7 +1005,9 @@
 
             let px = W / 2 - 14, py = 250, vy = -8.5;
             const pEl = document.createElement('div');
-            pEl.className = 'ddl-player'; pEl.innerText = '🦘';
+            pEl.className = 'ddl-player';
+            pEl.style.willChange = 'transform';
+            pEl.innerText = '🦘';
             world.appendChild(pEl);
 
             const plats = [];
@@ -726,19 +1015,30 @@
             for (let i = 1; i < 8; i++) {
                 plats.push({ x: Math.random() * (W - 62), y: 280 - i * 44, scored: false, el: document.createElement('div') });
             }
-            plats.forEach(p => { p.el.className = 'ddl-plat'; world.appendChild(p.el); });
+            plats.forEach(p => {
+                p.el.className = 'ddl-plat';
+                p.el.style.willChange = 'transform';
+                world.appendChild(p.el);
+            });
 
-            ddlTimer = setInterval(() => {
-                px += ddlDir * 5.2;
+            ddlLastTime = performance.now();
+
+            function loop(now) {
+                if (!ddlRunning) return;
+                const dt = Math.min(2, (now - ddlLastTime) / 16.67);
+                ddlLastTime = now;
+
+                px += ddlDir * 5.2 * dt;
                 if (px < -14) px = W - 14;
                 if (px > W - 14) px = -14;
 
-                vy += 0.36;
-                py += vy;
+                vy += 0.34 * dt;
+                py += vy * dt;
 
                 if (vy > 0) {
-                    plats.forEach(p => {
-                        if (px + 22 > p.x && px + 6 < p.x + 58 && py + 28 >= p.y && py + 28 <= p.y + 14) {
+                    for (let i = 0; i < plats.length; i++) {
+                        const p = plats.at(i);
+                        if (px + 22 > p.x && px + 6 < p.x + 58 && py + 28 >= p.y && py + 28 <= p.y + 15) {
                             vy = -8.8;
                             if (!p.scored) {
                                 p.scored = true;
@@ -748,31 +1048,41 @@
                                 document.getElementById('ddl-mult').innerText = ddlMult.toFixed(1) + 'x';
                                 document.getElementById('ddl-cash-btn').innerText = `Забрать ${(ddlBet * ddlMult).toFixed(2)} G`;
                             }
+                            break;
                         }
-                    });
+                    }
                 }
 
                 if (py < 135) {
                     const diff = 135 - py;
                     py = 135;
-                    plats.forEach(p => {
+                    for (let i = 0; i < plats.length; i++) {
+                        const p = plats.at(i);
                         p.y += diff;
                         if (p.y > H) {
                             p.y = -10;
                             p.x = Math.random() * (W - 62);
                             p.scored = false;
                         }
-                    });
+                    }
                 }
 
-                pEl.style.left = px + 'px'; pEl.style.top = py + 'px';
-                plats.forEach(p => { p.el.style.left = p.x + 'px'; p.el.style.top = p.y + 'px'; });
+                pEl.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+                for (let i = 0; i < plats.length; i++) {
+                    const p = plats.at(i);
+                    p.el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
+                }
 
                 if (py > H) {
                     stopDoodle();
                     customAlert('Персонаж упал вниз! Ставка и накопленный приз сгорели.', '💥');
+                    return;
                 }
-            }, 22);
+
+                ddlRaf = requestAnimationFrame(loop);
+            }
+
+            ddlRaf = requestAnimationFrame(loop);
         }
 
         function cashoutDoodle() {
@@ -783,6 +1093,21 @@
             save();
             customAlert(`Ты вовремя забрал приз в Дудлике: +${winSum} G (${ddlMult.toFixed(1)}x)!`, '🦘');
         }
+        function openNotifs() {
+            const list = document.getElementById('notif-list');
+            list.innerHTML = '';
+            if (!notifs || notifs.length === 0) {
+                list.innerHTML = '<div style="text-align:center;color:var(--mut);padding:20px;font-size:12px;">Уведомлений пока нет.</div>';
+            } else {
+                notifs.slice().reverse().forEach(n => {
+                    list.innerHTML += `<div class="w-row"><div style="font-size:11px;color:var(--acc);margin-bottom:3px;">👑 Администрация • ${n.date || ''}</div><div style="font-size:13px;line-height:1.4;">${n.text}</div></div>`;
+                });
+                notifs.forEach(n => n.read = true);
+                save();
+            }
+            document.getElementById('notif-modal').style.display = 'flex';
+        }
+
         function updateDailyUI() {
             const btn = document.getElementById('daily-btn');
             const diff = Date.now() - lastDaily;
@@ -817,10 +1142,12 @@
 
                 await fetch(`${DB_URL}/promos/${code}/uses.json`, { method: 'PUT', body: JSON.stringify(pData.uses - 1) });
                 usedPromos.push(code);
-                gold += Number(pData.reward);
+                const rew = Number(pData.reward);
+                gold += rew;
+                if (rew >= 30) { checkMisReset(); misData.promo30 = true; checkMissionsAuto(); }
                 inp.value = '';
                 save();
-                customAlert(`Промокод активирован! Начислено +${pData.reward} G`, '🎉');
+                customAlert(`Промокод активирован! Начислено +${rew} G`, '🎉');
             } catch (e) { customAlert('Ошибка соединения с базой!', '⚠️'); }
         }
 
@@ -913,6 +1240,26 @@
                 document.getElementById('adm-amt').value = '';
                 customAlert(`Баланс игрока ${uid} обновлён! Теперь у него: ${newGold} G`, '✅');
             } catch (e) { customAlert('Ошибка базы данных!', '⚠️'); }
+        }
+
+        async function admSendNotif() {
+            if (tgUserId !== ADMIN_ID) return;
+            const uid = document.getElementById('adm-nuid').value.trim();
+            const txt = document.getElementById('adm-ntxt').value.trim();
+            if (!uid || !txt) return customAlert('Введите ID игрока и текст уведомления!', '⚠️');
+
+            try {
+                const res = await fetch(`${DB_URL}/users/${uid}.json`);
+                const uData = await res.json();
+                if (!uData) return customAlert('Игрок с таким ID не найден в базе!', '❌');
+
+                const list = uData.notifs || [];
+                list.push({ text: txt, read: false, date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+                await fetch(`${DB_URL}/users/${uid}/notifs.json`, { method: 'PUT', body: JSON.stringify(list) });
+                if (uid === tgUserId) { notifs = list; updateUI(); }
+                document.getElementById('adm-ntxt').value = '';
+                customAlert(`Уведомление отправлено игроку ${uid}!`, '🔔');
+            } catch (e) { customAlert('Ошибка отправки!', '⚠️'); }
         }
 
         async function admCreatePromo() {
